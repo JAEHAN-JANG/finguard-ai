@@ -1,0 +1,48 @@
+name: Agent Task
+description: Track a small FinGuard AI development task by workflow agent role.
+title: "[Agent Task]: "
+labels: ["agent-task"]
+body:
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Lead workflow agent
+      options:
+        - Planner
+        - Architect
+        - Frontend
+        - Backend
+        - QA
+        - Security
+        - DevOps
+        - Release Manager
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: Describe the smallest useful outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Link relevant docs, tasks, PRs, or design notes.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done criteria
+      description: List the checks that must pass before this task is complete.
+    validations:
+      required: true
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Guardrails
+      options:
+        - label: This task preserves human review as the final decision point.
+        - label: This task keeps AI findings traceable to source text and audit events where relevant.
+        - label: This task avoids legal advice, investment advice, and automated regulatory approval claims.
+
