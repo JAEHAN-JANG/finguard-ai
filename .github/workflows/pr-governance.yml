@@ -1,0 +1,37 @@
+name: PR Governance
+
+on:
+  pull_request:
+    branches: ["main"]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  branch-and-template:
+    name: Branch and template checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch naming
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [[ ! "$HEAD_REF" =~ ^(feature|fix|chore|docs|test)/[a-z0-9._-]+$ ]]; then
+            echo "Branch must match feature/*, fix/*, chore/*, docs/*, or test/*."
+            exit 1
+          fi
+
+      - name: Check PR body sections
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          required=("## Summary" "## Agent Collaboration" "## Compliance Guardrails" "## Checks")
+          for section in "${required[@]}"; do
+            if ! grep -Fq "$section" <<< "$PR_BODY"; then
+              echo "Missing PR template section: $section"
+              exit 1
+            fi
+          done
+
